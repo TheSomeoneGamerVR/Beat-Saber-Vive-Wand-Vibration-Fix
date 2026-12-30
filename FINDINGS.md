@@ -10,7 +10,8 @@ The baseline was Beat Saber 1.47.0_38915 on Windows, VIVE Pro 2, Lighthouse, VIV
 | Let finite pulses expire per hand and halve normal hit strength | The tester reported improved in-song feedback. Some initial menu hovers still failed. |
 | Direct 20 ms menu impulse, then game-scheduled 25 ms hover | The direct approach still had startup trouble. The scheduled version worked in subsequent testing. |
 | v1.4 with 15% hover, 30% hits, 35% mistakes, 22.5% sustained effects | The tester reported working feedback. A diagnostic build recorded all four amplitudes. |
-| v1.5 final defaults | 10% hover, 30% hits, 35% mistakes, 20% sustained effects. Same timing. No custom logging. Startup verified. |
+| v1.5.0 defaults | 10% hover, 30% hits, 35% mistakes, 20% sustained effects. Same timing. No custom logging. Startup verified. |
+| v1.5.1 defaults | 5% hover, 25% successful hits, 30% mistakes and bombs, 15% sustained effects. Timing unchanged. |
 
 ## What the code tells us
 

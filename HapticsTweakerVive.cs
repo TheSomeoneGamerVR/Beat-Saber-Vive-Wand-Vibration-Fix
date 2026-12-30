@@ -18,6 +18,7 @@ public class Plugin {
         if (File.ReadAllText("BeatSaberVersion.txt").Trim() != "1.47.0_38915") return;
         if (!float.TryParse(File.ReadAllText("UserData/HapticsTweakerVive.txt").Trim(), System.Globalization.NumberStyles.AllowDecimalPoint, System.Globalization.CultureInfo.InvariantCulture, out percent)
             || float.IsNaN(percent) || percent < 0 || percent > 35 || strength == null) throw new InvalidDataException();
+        percent=Math.Min(percent,30f);
         var h = new Harmony("local.hapticstweakervive");
         var patch = new HarmonyMethod(typeof(Plugin), "Replace");
         try {
@@ -58,10 +59,10 @@ public class Plugin {
         object old=duration.GetValue(preset);
         try {
             duration.SetValue(preset,0.025f);
-            PlayAt(manager,hand,preset,0.10f);
+            PlayAt(manager,hand,preset,0.05f);
         } finally { duration.SetValue(preset,old); }
     }
-    public static void Cap(ref float __0) { __0=Math.Min(__0,0.35f); }
+    public static void Cap(ref float __0) { __0=Math.Min(__0,0.30f); }
     static void PlayAt(HapticFeedbackManager manager, XRNode hand, HapticPresetSO preset, float value) {
         if(preset==null) return;
         object old=strength.GetValue(preset);
@@ -75,10 +76,10 @@ public class Plugin {
         menu.Remove(hand);
         if(type>=5 && type<=7) {
             contacts.Add(hand);
-            PlayAt(manager,hand,preset,0.30f);
+            PlayAt(manager,hand,preset,0.25f);
             return;
         }
-        PlayAt(manager,hand,preset,(type==3 || type==4) ? 0.35f : 0.30f);
+        PlayAt(manager,hand,preset,(type==3 || type==4) ? 0.30f : 0.25f);
     }
     public static IEnumerable<CodeInstruction> Idle(IEnumerable<CodeInstruction> instructions) {
         int hits=0;
